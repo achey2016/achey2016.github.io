@@ -137,13 +137,13 @@ input:required:invalid, input:focus:invalid {
 }
 .option {
   min-height: 10%;
-  height: 15%;
+  height: 7%;
 	font-family: sans-serif;
 	font-weight: bold;
-  width: 41%;
+  width: 20%;
   position: absolute;
   text-align: center;
-  padding:5%;
+  padding:1%;
 }
 .choisie {
   text-decoration: underline;
