@@ -199,7 +199,6 @@ input:required:invalid, input:focus:invalid {
   top:30px;
   left:5%;
   width: 90%;
-  font-size: 5em;
 }
 .slidecontainer {
   width: 90vw;
@@ -320,7 +319,7 @@ input:required:invalid, input:focus:invalid {
   text-align: center;
 }
 .btnstyle0 .sliderl {
-  border: 6px solid;
+  border: 12px solid;
   box-shadow: 6px 6px 2px 1px rgb(0 0 0 / 20%);;
 }
 /* Étiquettes de l'échelle : centre gauche */
@@ -344,7 +343,7 @@ input:required:invalid, input:focus:invalid {
   background-color: rgb(255, 255, 2);
 }
 .btnstyle1 .sliderlc {
-  border: 6px solid;
+  border: 12px solid;
   box-shadow: 6px 6px 2px 1px rgb(0 0 0 / 20%);;
 }
 /* Étiquettes de l'échelle : centre droit */
@@ -368,7 +367,7 @@ input:required:invalid, input:focus:invalid {
   background-color: rgb(146, 208, 80);
 }
 .btnstyle2 .sliderrc {
-  border: 6px solid;
+  border: 12px solid;
   box-shadow: 6px 6px 2px 1px rgb(0 0 0 / 20%);;
 }
 /* Étiquettes de l'échelle : droite */
@@ -393,7 +392,7 @@ input:required:invalid, input:focus:invalid {
   text-align: center;
 }
 .btnstyle3 .sliderr {
-  border: 6px solid;
+  border: 12px solid;
   box-shadow: 6px 6px 2px 1px rgb(0 0 0 / 20%);;
 }
 /* couleur de fond en fonction du test */
@@ -415,4 +414,7 @@ input:required:invalid, input:focus:invalid {
 footer {
   margin-top: 50px;
   font-size: 0.5em;
+}
+#testscreen > div.slidecontainer > div.OKbox {
+  text-align: center;
 }
