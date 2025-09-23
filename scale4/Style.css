@@ -192,13 +192,14 @@ input:required:invalid, input:focus:invalid {
   text-transform: uppercase;
 }
 #question {
-  min-height: 320px;
+  min-height: 280px;
 	font-family: sans-serif;
 	font-weight: bold;
   position: absolute;
-  top:0;
+  top:30px;
   left:5%;
   width: 90%;
+  font-size: 5em;
 }
 .slidecontainer {
   width: 90vw;
