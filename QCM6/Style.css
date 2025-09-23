@@ -19,7 +19,7 @@ button, input[type="submit"], input[type="button"] {
   font-size: 2em;
   font-weight: bold;
   font-family: sans-serif;
-  background-color: #e0e0e0;
+  background-color: rgb(255, 192, 2);
   color: black;
   padding: 4%;
 }
@@ -130,7 +130,7 @@ input:required:invalid, input:focus:invalid {
   min-height: 10%;
   height: 15%;
   position: absolute;
-  top:0%;
+  bottom:-9%;
   left:70%;
   width: 20%;
   padding: 5%;
@@ -147,30 +147,31 @@ input:required:invalid, input:focus:invalid {
 }
 .choisie {
   text-decoration: underline;
+  border: 6px solid black;
 }
 #option_1 {
-  top:25%;
-  left:6%;
+  top:30%;
+  left:20%;
 }
 #option_2 {
-  top:25%;
-  right:6%;
+  top:30%;
+  right:20%;
 }
 #option_3 {
   top:50%;
-  left:6%;
+  left:20%;
 }
 #option_4 {
   top:50%;
-  right:6%;
+  right:20%;
 }
 #option_5 {
-  top:75%;
-  left:6%;
+  top:70%;
+  left:20%;
 }
 #option_6 {
-  top:75%;
-  right:6%;
+  top:70%;
+  right:20%;
 }
 
 @media (min-height:1360px), (min-width:1360px) {
