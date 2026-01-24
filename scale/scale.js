@@ -45,11 +45,11 @@ var setinfotrial = function(e) {
           listeTests[currentTest].response = e.currentTarget.value;
         }
         document.getElementById("OKnext").disabled = false;
-        // timing au début du toucher ou du clic
-        if((e.type === "touchstart") || (e.type === "mousedown")) {
-          listeTests[currentTest].fin = new Date();
-          listeTests[currentTest].RT = listeTests[currentTest].fin.getTime() - listeTests[currentTest].debut.getTime();
-        }
+      }
+      // timing au début du toucher ou du clic
+      if((e.type === "touchstart") || (e.type === "mousedown")) {
+        listeTests[currentTest].fin = new Date();
+        listeTests[currentTest].RT = listeTests[currentTest].fin.getTime() - listeTests[currentTest].debut.getTime();
       }
     } 
   } 
@@ -365,8 +365,10 @@ var onCacheOK = function() {
   // lorsqu'on clique dessus enregistrer la réponse
   if( 'ontouchstart' in window) {
     document.getElementById("scale").addEventListener('touchstart', setinfotrial, true);
+    document.getElementById("NA").addEventListener('touchstart', setinfotrial, true);
   } else {
     document.getElementById("scale").addEventListener('mousedown', setinfotrial, true);
+    document.getElementById("NA").addEventListener('mousedown', setinfotrial, true);
   }
   document.getElementById("scale").addEventListener('change', setinfotrial, true);
   document.getElementById("NA").addEventListener('change', setinfotrial, true);
