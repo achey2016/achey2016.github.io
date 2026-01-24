@@ -124,7 +124,12 @@ var endTest = function(e) {
   }
   // Modifier le numero du sujet pour l'enregistrement
   if(listeTests[0].debut) {
-    var date_heure = listeTests[0].debut.toISOString().substr(0,16).replace(/-|T|:/g,"");
+    var t = listeTests[0].debut;
+    // construire le nom de fichier à partir de la date et l'heure locale
+    var date_heure = (new Date (t - t.getTimezoneOffset()*6e4))
+      .toISOString()
+      .slice(-24,-8)
+      .replace(/-|T|:/g,'');
     var csv_name = listeTests[0].participant + "_" + document.title + "_" + date_heure + ".csv";
     document.getElementById("allCSV").download=csv_name;
     document.getElementById("allCSV").innerHTML = "Enregistrer " + csv_name;
