@@ -20,7 +20,7 @@ var checkTimeoutInterval = false;
 
 
 // Traduction des questions en liste de tests
-var listeTests = listeQuestions.map(q => ({'question': q}));
+var listeTests = listeQuestions.map(q => ({'question': q, 'sous_echelle': '?'}));
 
 // Max des séquences pour la randomisation
 var seqMax = {};

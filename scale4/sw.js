@@ -1,6 +1,6 @@
 console.log('[Service Worker] registering');
 appName = 'scale4';
-appVersion = '0.3.17.alpha39';
+appVersion = '0.4.0 2026';
 cacheName =  appName + '-v' + appVersion ;
 alllist = [ 'Style.css',
             'index.html',
