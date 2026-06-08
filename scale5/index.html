@@ -1,0 +1,71 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="user-scalable=1.0,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0">
+  <title>Test</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="apple-touch-icon.png">
+  <link rel="shortcut icon" href="apple-touch-icon.png" type="image/png" />
+  <link rel="stylesheet" media="screen" href="Style.css" type="text/css" />
+  <link rel="preload" href="echelle.svg" as="image" type="image/svg+xml" />
+  <script type="text/javascript" src="scale.js"> </script>
+  <script type="text/javascript" src="qnorm.js"> </script>
+  <script type="text/javascript" src="carre-latin.js"> </script>
+  
+</head>
+<body>
+  <h1 id="title">Échelle sur 5</h1>
+  <div id="infosuj" >
+      <h2>Code participant :</h2>
+      <form action="" method="get" onsubmit="commencer(); return(false)">
+      <label for="Participant">Code participant (5 à 10 caractères) :</label>
+      <input type="text" id="participant_code" name="participant_code" pattern="[A-Za-z0-9]{5,10}" size="10" title="Code participant en 10 caractères" value="" required><br><br>
+      <input type="submit" value="Commencer">
+      </form>
+      <h2> Questionnaire : </h2>
+      <input type="file" value="confiance.csv" accept="text/csv" id="selectQ">
+  </div>
+  <div id="pausescreen" hidden>
+    <h2 id="pausetxt">PAUSE</h2>
+    <input type="button" name="reprendre" id="reprendre" value="reprendre" />
+    <input type="button" name="terminer" id="terminer" value="terminer" />
+  </div>
+  <div id="testscreen" hidden>
+    <div class="sliderq" id="question">Avez-vous confiance ?</div>
+    <div class="slidecontainer">
+      <div class="sliderl sliderlabel" id="reponse0">Pas du tout</div>
+      <div class="sliderlc sliderlabel" id="reponse1">Peut-être</div>
+      <!-- Attention à l'ordre pour l'empilement à droite -->
+      <div class="sliderr sliderlabel" id="reponse4">Totalement</div>
+      <div class="sliderrc sliderlabel" id="reponse3">Plutôt</div>
+      <div class="sliderc sliderlabel" id="reponse2">Assez</div>
+      <div class="sliderbg">
+        <input type="range" min="0" max="4" step="1" value="2" class="slider" id="scale">
+      </div>
+      <div class="OKbox">
+        <input type="submit" value="Suivant" id="OKnext">
+      </div>
+    </div>
+    
+    
+  </div>
+  <div id="endscreen" hidden>
+    <h2>Résultats</h2>
+    <a href="data:text/plain;charset=utf-8,%EF%BB%BF" id="allCSV" download="testdata.csv" class="btnlink">
+      Enregistrer</a>
+    <a id="nextsuj" href="index.html" class="btnlink">Nouveau test</a>
+    <h2 id="score">Score : </h2>
+    <table id="trialtable" border="0">
+      <tr>
+        <th>trial</th>
+        <th>response</th>
+      </tr>
+    </table>
+    <a href="data:text/plain;charset=utf-8,%EF%BB%BF" id="cjtJSON" download="testdata.json">
+      debug</a>
+  </div>
+</body>
+</html>
