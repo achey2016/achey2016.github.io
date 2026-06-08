@@ -458,7 +458,7 @@ async function changeQuestions(e) {
   if (e && e.target && e.target.files && e.target.files.length === 1) {
     console.log(e.target.files[0]);
     var txt = await e.target.files[0].text();
-    var csv_lines = txt.replaceAll('\r','').split('\n');
+    var csv_lines = txt.replaceAll ? txt.replaceAll('\r','').split('\n') : txt.split('\r').join('').split('\n');
     // Il y a des ';' dans la consigne protégés par des guillemets droits '"'
     // On va donc retirer ces guillemets quand ils servent à protéger des ';' mais les conserver
     // quand ils sont dédoublés et choisir un autre séparateur moins susceptible de se trouver dans les consignes : '\x1F' ou ''
