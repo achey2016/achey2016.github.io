@@ -463,7 +463,7 @@ async function changeQuestions(e) {
     // On va donc retirer ces guillemets quand ils servent à protéger des ';' mais les conserver
     // quand ils sont dédoublés et choisir un autre séparateur moins susceptible de se trouver dans les consignes : '\x1F' ou ''
     // 'toto;"tata;titi";tutu;tonton "" toutou' -> 'tototata;tititututonton " toutou'
-    csv_lines = csv_lines.map(e => e.replaceAll && e.replaceAll(/(("(.*?)")|([^;]*))(;|$)/gm,"$3$4\x1F").replaceAll('""','"').replace(/\x1F$/,'') || e);
+    csv_lines = csv_lines.map(e => e.replaceAll && e.replaceAll(/(("(.*?)")|([^;]*))(;|$)/gm,"$3$4\x1F").replaceAll('""','"').replace(/\x1F$/,'') || e.split(';').join('\x1F'));
     csv_header = csv_lines.shift();
     // les noms des champs sont dans la 1ère ligne, séparés par des \x1F 
     csv_colnames = csv_header.split('\x1F').map(e => e || 'dummy');
