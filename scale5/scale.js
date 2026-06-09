@@ -470,6 +470,13 @@ async function changeQuestions(e) {
     // pour chaque ligne, les valeurs sont séparées par des \x1F 
     // on les regroupe dans un objet
     listeTests = csv_lines.map(q => (Object.assign(...csv_colnames.map((col,i) => ({[col]: q.split('\x1F')[i]})))));
+    // gestion des doubles guillemets à conserver en simple si pas de replaceAll
+    if (! ''.replaceAll) {
+      listeTests.filter(t=>(t.question[0]==='"') && (t.question[t.question.length - 1]==='"'))
+                .forEach(t => t.question = t.question.split('"')
+                                                      .map((e,i,a)=>(e==='') && (i>0) && (i+1< a.length) && '"' || e)
+                                                      .join('')) 
+    }
     // Faut-il randomiser ?
     listeTests.filter(t=>t.type_data==='randomiser').forEach(t => aRandomiser=t.sous_echelle);
     // Lecture des seqMax pour la randomisation

@@ -420,6 +420,23 @@ input:required:invalid, input:focus:invalid {
   border: 12px solid;
   box-shadow: 6px 6px 2px 1px rgb(0 0 0 / 20%);;
 }
+/* petit écran */
+@media (max-width:650px) {
+  .sliderlabel {
+    font-size: 1em;
+  }
+}
+@media (max-height:650px) {
+  button, input[type="submit"], input[type="button"] {
+    font-size: 1em;
+  }
+  .sliderqm {
+	  font-size: 2em;
+  }	
+  .sliderlabel {
+	  font-size: 1.5em;
+  }
+}
 /* couleur de fond en fonction du test */
 .iSSQ {
   background-color: #f0f0d0;
