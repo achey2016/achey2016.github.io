@@ -436,6 +436,9 @@ input:required:invalid, input:focus:invalid {
   .sliderlabel {
 	  font-size: 1.5em;
   }
+  .slidert {
+    margin-top: 12%;
+  }
 }
 /* couleur de fond en fonction du test */
 .iSSQ {

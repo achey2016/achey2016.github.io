@@ -133,12 +133,6 @@ var strScores = function(td) {
   str = "<h3>" + td + " : " + score.score + " en moyenne</h3><ul>" ;
   delete score.score;
   str += Object.entries(score).map(x=>('<li>' + x[0] + ' : ' + x[1] + ' en moyenne</li>')).reduce((x,y)=>(x+y));
-  far = calculFalseAlarmRate(td);
-  hit = calculHitRate(td);
-  dprime = calculDPrime(td);
-  str += "<li>FA : " + (100 * far).toPrecision(3) + "% </li>";
-  str += "<li>Hit : " + (100 * hit).toPrecision(3) + "% </li>";
-  str += "<li>D' : " + dprime.toPrecision(3) + " </li>";
   str += "</ul>";
   return(str);
 };
