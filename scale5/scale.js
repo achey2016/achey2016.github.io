@@ -4,7 +4,7 @@
 
 // Liste des questions
 var listeQuestions = [
-  "Choisissez une valeur entre 0 et 3",
+  "Choisissez une valeur",
   "Choisissez à nouveau",
   "Choississez une dernière fois"
 ];
@@ -30,20 +30,17 @@ var seqMax = {};
 // Type échelle (par défaut) ou boutons
 var scaleStyle = 'default';
 
+// Test courant et prévision de questions à sauter
 var currentTest=-1;
+var nextskip = 0;
 
 // Enregistrer la réponse
 var setinfotrial = function(e) {
-  console.log('setinfotrial ' + e.currentTarget.id);
+  console.log('setinfotrial ' + e.currentTarget.id + ' ' + e.type + ' ' + e.currentTarget.value);
   // seulement si le trial a debute
   if(listeTests[currentTest].debut) {
     // si choix sur l'échelle
     if (currentTest>=0 && currentTest < listeTests.length && e && e.currentTarget ) {
-      // Pas de demi-reponse possible
-      if (e.currentTarget.step == 0.5) {
-        e.currentTarget.step=1;
-        e.currentTarget.value -= e.currentTarget.value % 1;
-      }
       // Noter la réponse, autoriser le passage à la suite
       if (e.currentTarget.value) {
         // pour mousedown ou touchstart, "value" n'a pas encore changé
@@ -54,6 +51,7 @@ var setinfotrial = function(e) {
                                         (e.currentTarget.value >= 2) : 
                                         (e.currentTarget.value < 2);
         document.getElementById("OKnext").disabled = false;
+        document.getElementById("scale").classList.remove('untouched');
         // feedback choix bouton
         document.querySelectorAll('.btnstyle').forEach(d => d.className='btnstyle btnstyle' + e.currentTarget.value );
       }
@@ -91,9 +89,17 @@ var clearCjtStorage = function() {
   return "0";
 };
 // calcul des scores par sous-echelle
+var scoreReponse = function(td) {
+  let score = parseInt(td.response, 10);
+  // Likert inversé pour scale5 :0-1-2-3-4 => 4-3-2-1-0
+  if (td.type == 'Likert-Scale Negative item') {
+    score = 4 - score;
+  }
+  return(score);
+}
 var calculScoresSousEchelle = function(ltt,se) {
   let lt = ltt.filter(t =>((t.type!='consigne') && (t.sous_echelle==se) && t.hasOwnProperty('response')));
-  let score = lt.map(x => parseInt(x.response, 10)).reduce((x,y)=>(x+y),0);
+  let score = lt.map(x => scoreReponse(x)).reduce((x,y)=>(x+y),0);
   score = "" + (score/lt.length).toPrecision(2) ;
   return(score );
 };
@@ -101,7 +107,7 @@ var calculScoresTest = function(td) {
   let lt = listeTests.filter(t =>((t.type!='consigne') && (t.type_data==td) && t.hasOwnProperty('response')));
   let se = Array.from(new Set(lt.filter(t=>(t.type!='consigne')).map(t => (t.sous_echelle))));
   let score = se.reduce((x,y) => (Object.assign(x,Object.fromEntries([[y,calculScoresSousEchelle(lt,y)]]))),{});
-  let scoretest = lt.map(x => parseInt(x.response, 10)).reduce((x,y)=>(x+y),0);
+  let scoretest = lt.map(x => scoreReponse(x)).reduce((x,y)=>(x+y),0);
   scoretest = "" + (scoretest/lt.length).toPrecision(2) ;
   score.score = scoretest;
   return(score);
@@ -132,7 +138,7 @@ var strScores = function(td) {
   score = calculScoresTest(td);
   str = "<h3>" + td + " : " + score.score + " en moyenne</h3><ul>" ;
   delete score.score;
-  str += Object.entries(score).map(x=>('<li>' + x[0] + ' : ' + x[1] + ' en moyenne</li>')).reduce((x,y)=>(x+y));
+  str += Object.entries(score).map(x=>('<li>' + x[0] + ' : ' + x[1] + ' en moyenne</li>')).reduce((x,y)=>(x+y),'');
   str += "</ul>";
   return(str);
 };
@@ -214,6 +220,16 @@ var starttrial = function() {
   listeTests[currentTest].Heure = listeTests[currentTest].debut.toLocaleTimeString();
   document.getElementById("testscreen").hidden = false;
 };
+// opt out si réponse impossible aux questions
+var optout = function(evt) {
+  if (evt.currentTarget.checked) {
+    listeTests[currentTest].response = 'checked';
+    nextskip = listeTests.filter((e,i) => (e.type_data == listeTests[currentTest].type_data) && (i > currentTest)).length;
+  } else {
+    listeTests[currentTest].response = ''
+    nextskip = 0;
+  }
+};
 // définition de la fonction pour aller au trial suivant : gonext
 var gonext = function(evt) {
   var startnext = new Date();
@@ -230,14 +246,15 @@ var gonext = function(evt) {
   // Temps entre l'apparition du mot et le clic sur suivant
   console.log("gonext : " + currentTest);
   document.getElementById("testscreen").hidden = true;
-  currentTest = currentTest+1;
+  // En cas d'optout on saute les questions du test courant
+  currentTest = currentTest + 1 + nextskip;
+  nextskip = 0;
   if (currentTest < listeTests.length) {
     // empecher zoom et defilements
     preventDefaultGestures = true;
     // masquer le titre, initialiser les échelles et les boutons
     title.hidden = true;
-    document.getElementById("scale").step = 0.5;
-    document.getElementById("scale").value = 1.5;
+    document.getElementById("scale").value = 2;
     document.querySelectorAll('.btnstyle').forEach(d => d.className='btnstyle');
     document.getElementById("question").innerHTML = listeTests[currentTest].question;
     if (listeTests[currentTest].type=="consigne") {
@@ -249,14 +266,27 @@ var gonext = function(evt) {
       if (listeTests[currentTest].sous_echelle=="Titre") {
         // titre centré
         document.getElementById("question").className = "slidert";
+        // modification du titre en fonction du test si c'est le titre par défaut
+        if (document.title == "Échelle") {
+          document.title = listeTests[currentTest].type_data;
+        }
       } else {
         // texte long aligné à gauche
         document.getElementById("question").className = "sliderq";
       }
+    } else if (listeTests[currentTest].type=="optout") {
+      // pour opt out, masquer l'échelle 
+      scalevisibility("hidden");
+      // pas de délai
+      delai = 0;
+      document.getElementById("OKnext").disabled = false;
+      // gestion optout
+      document.querySelectorAll('#question input[type="checkbox"]').forEach(e => e.addEventListener('click', optout));
     } else {
       // pour les questions, montrer l'échelle 
       scalevisibility("visible");
       document.getElementById("OKnext").disabled = true;
+      document.getElementById("scale").classList.add('untouched');
       document.getElementById("question").className = "sliderqm";
       if (listeTests[currentTest].reponse0) {
         document.getElementById("reponse0").innerHTML = listeTests[currentTest].reponse0;
@@ -446,6 +476,8 @@ var testeAdress = function() {
     var adress=document.location.search;
 
     testeAdressSousTest(adress);
+    // icone de bureau sur l'iPad malgré le certificat autosigné si IP qui commence par 1 (ex. 10.*.*.*, 192.168.*.*)
+    document.querySelector('link[rel="apple-touch-icon"]').href = document.querySelector('link[rel="apple-touch-icon"]').href.replace('https://1','http://1')
 };
 // changement de questionnaire
 async function changeQuestions(e) {
@@ -513,6 +545,7 @@ var onCacheOK = function() {
     document.getElementById("scale").addEventListener('mousedown', setinfotrial, true);
   }
   document.getElementById("scale").addEventListener('change', setinfotrial, true);
+  document.getElementById("scale").addEventListener('input', setinfotrial, true);
   document.getElementById("OKnext").disabled = true;
   document.getElementById("OKnext").addEventListener('click', gonext, true);
   document.getElementById("selectQ").addEventListener('change', changeQuestions, false);

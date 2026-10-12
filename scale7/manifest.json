@@ -1,0 +1,16 @@
+{
+  "short_name": "Scale7",
+  "name": "Échelle sur 7",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "200x200"
+    }
+  ],
+  "start_url": ".",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "display": "standalone",
+  "orientation": "any"
+}

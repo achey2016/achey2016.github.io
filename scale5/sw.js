@@ -1,12 +1,15 @@
 console.log('[Service Worker] registering');
 appName = 'scale5';
-appVersion = '0.4.1 2026 debug8';
+appVersion = '0.4.1 2026 debug12';
 cacheName =  appName + '-v' + appVersion ;
 alllist = [ 'Style.css',
             'index.html',
             'scale.js',
             'qnorm.js',
+            'manifest.json',
             'carre-latin.js',
+            'apple-touch-icon.png',
+            'manifest.json',
             'echelle.svg'];
 self.addEventListener('install', (e) => {
     console.log('[Service Worker] Installation');

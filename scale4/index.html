@@ -5,6 +5,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="user-scalable=1.0,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0">
+  <link rel="manifest" href="manifest.json">
   <title>Test</title>
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" href="apple-touch-icon.png">
@@ -36,13 +37,13 @@
   <div id="testscreen" hidden>
     <div class="sliderq" id="question">Avez-vous confiance ?</div>
     <div class="slidecontainer">
-      <div class="sliderl" id="reponse0">Pas du tout</div>
-      <div class="sliderlc" id="reponse1">Peut-être</div>
+      <div class="sliderl sliderlabel" id="reponse0">Pas du tout</div>
+      <div class="sliderlc sliderlabel" id="reponse1">Peut-être</div>
       <!-- Attention à l'ordre pour l'empilement à droite -->
-      <div class="sliderr" id="reponse3">Tout à fait</div>
-      <div class="sliderrc" id="reponse2">Probablement</div>
+      <div class="sliderr sliderlabel" id="reponse3">Tout à fait</div>
+      <div class="sliderrc sliderlabel" id="reponse2">Probablement</div>
       <div class="sliderbg">
-        <input type="range" min="0" max="3" step="0.5" value="1.5" class="slider" id="scale">
+        <input type="range" min="0" max="3" step="1" value="2" class="slider" id="scale">
       </div>
       <div class="OKbox">
         <input type="submit" value="Suivant" id="OKnext">
