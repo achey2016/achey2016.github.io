@@ -24,6 +24,8 @@ var listeTests = listeQuestions.map(q => ({'question': q, 'sous_echelle': 'H', '
 
 // Faut-il randomiser ?
 var aRandomiser = 'non';
+// Faut-il rapporter les scores ?
+var scoresARapporter = 'non';
 // Max des séquences pour la randomisation
 var seqMax = {};
 
@@ -33,6 +35,9 @@ var scaleStyle = 'default';
 // Test courant et prévision de questions à sauter
 var currentTest=-1;
 var nextskip = 0;
+
+// Blob à libérer en mémoire à la fin 
+var csvBlobUrl = null;
 
 // Enregistrer la réponse
 var setinfotrial = function(e) {
@@ -153,6 +158,9 @@ var endTest = function(e) {
     clearInterval(checkTimeoutInterval);
     checkTimeoutInterval = false;
   }
+  if (csvBlobUrl) {
+    URL.revokeObjectURL(csvBlobUrl);
+  }
   // Modifier le numero du sujet pour l'enregistrement
   if(listeTests[0].debut) {
     var date_heure = listeTests[0].debut.toISOString().substr(0,16).replace(/-|T|:/g,"");
@@ -176,6 +184,7 @@ var endTest = function(e) {
   var colnames = [
     "participant","Date","Heure","sous_echelle","nom_var","num_question","question","response","RT1","RT2","juste"
   ];
+  var csvContent = colnames.join(";") + "\n";
   trialtable.innerHTML="<thead><tr><th>"+ colnames.join("</th><th>")+"</th></tr></thead><tbody></tbody>";
   console.log(trialtable);
   document.getElementById("allCSV").href+= encodeURI(colnames.join(";")+"\n");
@@ -185,8 +194,14 @@ var endTest = function(e) {
       colnames.forEach(x => infoligne.push((listeTests[i][x] && listeTests[i][x].toLocaleString && (x!=="RT1") && (x!=="RT2")) ? listeTests[i][x].toLocaleString() : listeTests[i][x] ));
       trialtable.tBodies[0].innerHTML +="<tr><td>"+ infoligne.join("</td><td>") + "</td></tr>";
       document.getElementById("allCSV").href += encodeURI(infoligne.join(";") + "\n");
+      csvContent += infoligne.join(";") + "\n";
     }
   }
+  var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  csvBlobUrl = URL.createObjectURL(blob);
+  document.getElementById("allCSV").href = csvBlobUrl;
+
+
   if(listeTests[0].debut) {
     // backup localStorage
     var cjt = getCjtStorage();
@@ -505,6 +520,8 @@ async function changeQuestions(e) {
     }
     // Faut-il randomiser ?
     listeTests.filter(t=>t.type_data==='randomiser').forEach(t => aRandomiser=t.sous_echelle);
+    // Faut-il rapporter les scores ?
+    listeTests.filter(t => t.type_data === 'score').forEach(t => scoresARapporter = t.sous_echelle);
     // Lecture des seqMax pour la randomisation
     listeTests.filter(t=> t.type_data==='seq_max').forEach(t => seqMax[t.sous_echelle]=t.num_question);
     // Lecture du style d'affichage (boutons ou échelle)
@@ -590,6 +607,13 @@ var logMsg = function(evt) {
 window.onload = function() {
   // Mettre a jour l'adresse pour nextsuj
   document.getElementById("nextsuj").href = document.location.href;
+  // Nettoyer l'URL blob AVANT de recharger la page pour un nouveau test
+  document.getElementById("nextsuj").addEventListener('click', function() {
+    if (csvBlobUrl) {
+      URL.revokeObjectURL(csvBlobUrl);
+      csvBlobUrl = null;
+    }
+  });
   // gestion du cache
   if (navigator.serviceWorker) {
     navigator.serviceWorker.addEventListener('message', logMsg);

@@ -1,11 +1,12 @@
 console.log('[Service Worker] registering');
 appName = 'scale7';
-appVersion = '0.4.1 2026 debug18 init4';
+appVersion = '0.4.1 2026 debug18 blobfree';
 cacheName =  appName + '-v' + appVersion ;
 alllist = [ 'Style.css',
             'index.html',
             'scale.js',
             'qnorm.js',
+            'manifest.json',
             'carre-latin.js',
             'apple-touch-icon.png',
             'manifest.json',
