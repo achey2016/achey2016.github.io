@@ -23,6 +23,10 @@ var listeRegles = [
 var maxwait = 30000;
 var checkTimeoutInterval = false;
 
+// Blobs à libérer en mémoire à la fin 
+var csvBlobUrl = null;
+var jsonBlobUrl = null;
+
 var applique_regle = function(from,regle) {
   var retval = -1;
   if(regle.increment) {
@@ -246,6 +250,13 @@ var endTest = function(e) {
     clearInterval(checkTimeoutInterval);
     checkTimeoutInterval = false;
   }
+  // Révocation des blobs avant mise à jour
+  if (csvBlobUrl) {
+    URL.revokeObjectURL(csvBlobUrl);
+  }
+  if (jsonBlobUrl) {
+    URL.revokeObjectURL(jsonBlobUrl);
+  }
   // Modifier le numero du sujet pour l'enregistrement
   if(listeTests[0].debut) {
     var date_heure = listeTests[0].debut.toISOString().substr(0,16).replace(/-|T|:/g,"");
@@ -274,6 +285,7 @@ var endTest = function(e) {
     "valid","abandon", "perseverance", 
     "RT"
   ];
+  var csvContent = colnames.join(";") + "\n";
   trialtable.innerHTML="<thead><tr><th>"+ colnames.join("</th><th>")+"</th></tr></thead><tbody></tbody>";
   console.log(trialtable);
   document.getElementById("allCSV").href+= encodeURI(colnames.join(";")+"\n");
@@ -283,8 +295,13 @@ var endTest = function(e) {
       colnames.forEach(x => infoligne.push((listeTests[i][x] && listeTests[i][x].toLocaleString && (x!=="RT")) ? listeTests[i][x].toLocaleString() : listeTests[i][x] ));
       trialtable.tBodies[0].innerHTML +="<tr><td>"+ infoligne.join("</td><td>") + "</td></tr>";
       document.getElementById("allCSV").href += encodeURI(infoligne.join(";") + "\n");
+      csvContent += infoligne.join(";") + "\n";
     }
   }
+  // Création du blob pour télécharger le CSV
+  var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  csvBlobUrl = URL.createObjectURL(blob);
+  document.getElementById("allCSV").href = csvBlobUrl;
   if(listeTests[0].debut) {
     // backup localStorage
     var cjt = getCjtStorage();
@@ -292,7 +309,10 @@ var endTest = function(e) {
     cjt.testdata.push(listeTests);
     setCjtStorage(cjt);
     document.getElementById("cjtJSON").href += encodeURI(JSON.stringify(cjt) + "\n");
-  
+    // Création du blob pour télécharger le JSON
+    var jsonblob = new Blob([JSON.stringify(cjt)], { type: "application/json" });
+    jsonBlobUrl = URL.createObjectURL(jsonblob);
+    document.getElementById("cjtJSON").href = jsonBlobUrl;
     // modification du graphique
     maj_graphique(listeTests);
   } else {
@@ -577,6 +597,17 @@ var logMsg = function(evt) {
 window.onload = function() {
   // Mettre a jour l'adresse pour nextsuj
   document.getElementById("nextsuj").href = document.location.href;
+  // Nettoyer l'URL blob AVANT de recharger la page pour un nouveau test
+  document.getElementById("nextsuj").addEventListener('click', function() {
+    if (csvBlobUrl) {
+      URL.revokeObjectURL(csvBlobUrl);
+      csvBlobUrl = null;
+    }
+    if (jsonBlobUrl) {
+      URL.revokeObjectURL(jsonBlobUrl);
+      jsonBlobUrl = null;
+    }
+  });
   // gestion du cache
   if (navigator.serviceWorker) {
     navigator.serviceWorker.addEventListener('message', logMsg);

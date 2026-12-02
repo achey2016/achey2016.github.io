@@ -1,6 +1,6 @@
 console.log('[Service Worker] registering');
 appName = 'bx';
-appVersion = '2.10';
+appVersion = '2.11';
 cacheName =  appName + '-v' + appVersion ;
 alllist = [ '../Style.css',
             'index.html',
